@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AUDI — Vorsprung durch Technik</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.carousel.min.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/morris.js/0.5.1/morris.css" rel="stylesheet">
+<link href="./style.css" rel="stylesheet"><link href="./responsive.css" rel="stylesheet">
+<style>
+#adminBtn.logo-btn{background:transparent!important;border:0!important;padding:0!important;box-shadow:none!important;cursor:pointer;line-height:0}
+#adminBtn.logo-btn:hover{filter:drop-shadow(0 0 8px #E30613)}
+#nav .brand-t{color:#E30613!important;font-weight:800;letter-spacing:.18em;font-size:1.35rem;text-decoration:none}
+#p,#u{color:#fff!important;-webkit-text-fill-color:#fff;caret-color:#fff;background:#111!important}
+</style>
+</head><body>
+<div id="loader"><canvas id="rings" width="260" height="120"></canvas><p>AUDI</p></div>
+
+<nav id="nav" class="navbar navbar-expand-xl fixed-top"><div class="container-fluid px-4">
+ <div class="navbar-brand d-flex align-items-center gap-2 me-auto"><button id="adminBtn" class="logo-btn" title="Admin (demo)"><canvas id="logoRings" width="70" height="26"></canvas></button><a href="#home" class="brand-t">AUDI</a></div>
+ <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#menu"><i class="bi bi-list text-white fs-2"></i></button>
+ <div class="collapse navbar-collapse" id="menu">
+  <ul class="navbar-nav mx-auto">
+   <li class="nav-item"><a class="nav-link" href="#home">Home</a></li><li class="nav-item"><a class="nav-link" href="#models">Models</a></li>
+   <li class="nav-item"><a class="nav-link" href="#rs">RS Models</a></li><li class="nav-item"><a class="nav-link" href="#electric">Electric</a></li>
+   <li class="nav-item"><a class="nav-link" href="#history">History</a></li><li class="nav-item"><a class="nav-link" href="#tech">Technology</a></li>
+   <li class="nav-item"><a class="nav-link gold" href="#mansory">MANSORY</a></li><li class="nav-item"><a class="nav-link" href="#about">About Audi</a></li>
+   <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li></ul>
+  <div class="d-flex align-items-center gap-3"><button id="searchBtn" class="icon-btn"><i class="bi bi-search"></i></button>
+   <select id="lang" class="form-select form-select-sm lang"><option>EN</option><option>UZ</option><option>RU</option></select></div>
+ </div></div></nav>
+
+<header id="home" class="hero"><canvas id="heroFx"></canvas>
+ <div class="hero-in"><p class="eyebrow">AUDI RS 6 AVANT · C8</p><h1 id="heroTitle">Vorsprung durch Technik</h1>
+  <p id="heroSub" class="lead">Born to Perform. Built to Dominate.</p>
+  <a href="#models" class="btn btn-audi me-2">EXPLORE MODELS</a><a href="#rs" class="btn btn-outline-light">DISCOVER AUDI RS</a></div>
+ <div class="hero-car" id="heroCar"></div></header>
+
+<section id="models" class="sec"><div class="container">
+ <h2 class="sec-t reveal">Audi Models</h2><p class="muted reveal">Prices are indicative estimates, not official offers. Specs are approximate for the stated model year.</p>
+ <div class="row g-3 align-items-center mb-4">
+  <div class="col-lg-6 d-flex flex-wrap gap-2" id="filters"></div>
+  <div class="col-lg-3"><input id="q" class="form-control dark" placeholder="Search model..."></div>
+  <div class="col-lg-3"><select id="sort" class="form-select dark"><option value="">Sort by</option><option value="pa">Price: Low to High</option><option value="pd">Price: High to Low</option><option value="hp">Horsepower</option><option value="new">Newest Models</option></select></div></div>
+ <div class="row g-4" id="grid"></div></div></section>
+
+<section id="rs" class="sec rs"><div class="container"><h2 class="sec-t huge reveal">THE POWER OF <span class="red">RS</span></h2>
+ <p class="lead reveal">Engineered for those who refuse to follow.</p>
+ <div class="row text-center my-5" id="rsStats"></div>
+ <div class="owl-carousel" id="rsCar"></div></div></section>
+
+<section id="electric" class="sec alt"><div class="container"><h2 class="sec-t reveal">Audi Electric</h2><p class="muted">Battery, range and charging figures are approximate manufacturer-class values; check official data before buying.</p>
+ <div class="row g-4" id="evGrid"></div></div></section>
+
+<section id="history" class="sec"><div class="container"><h2 class="sec-t reveal">Audi History</h2>
+ <div class="timeline" id="tl"></div>
+ <div class="accordion mt-5" id="faq"></div></div></section>
+
+<section id="tech" class="sec alt"><div class="container"><h2 class="sec-t reveal">Technology</h2><div class="row g-4" id="techGrid"></div></div></section>
+
+<section id="mansory" class="sec mansory"><div class="container text-center">
+ <h2 class="sec-t huge gold-t reveal">MANSORY × AUDI</h2><p class="lead gold reveal">Beyond Luxury. Beyond Performance.</p>
+ <p class="reveal">Exclusive Audi masterpieces, reimagined by MANSORY.</p>
+ <div class="alert alert-dark border-warning text-start small">All cars below are <b>custom tuning concepts / estimated listings</b>, not verified official MANSORY production models. Prices and figures are estimates.</div>
+ <div class="row g-4 text-start" id="mGrid"></div></div></section>
+
+<section id="about" class="sec"><div class="container"><h2 class="sec-t">Gallery</h2><div class="owl-carousel" id="gallery"></div></div></section>
+
+<section id="contact" class="sec alt"><div class="container"><div class="row g-5"><div class="col-lg-5"><h2 class="sec-t">Contact</h2><p class="muted">Demo form — messages are saved locally in your browser, not sent.</p></div>
+ <div class="col-lg-7"><form id="cf" class="row g-3"><div class="col-md-6"><input required class="form-control dark" placeholder="Name"></div>
+ <div class="col-md-6"><input required type="email" class="form-control dark" placeholder="Email"></div><div class="col-md-6"><input class="form-control dark" placeholder="Phone"></div>
+ <div class="col-md-6"><select id="cfModel" class="form-select dark"></select></div><div class="col-12"><textarea required rows="4" class="form-control dark" placeholder="Message"></textarea></div>
+ <div class="col-12"><button class="btn btn-audi">SEND</button> <span id="cfOk" class="ms-3 text-success"></span></div></form></div></div></div></section>
+
+<footer class="foot"><div class="container d-flex flex-wrap justify-content-between gap-3"><b>AUDI</b>
+ <div><a href="#home">Home</a> <a href="#models">Models</a> <a href="#mansory">MANSORY</a> <a href="#contact">Contact</a></div>
+ <div class="fs-5"><i class="bi bi-instagram"></i> <i class="bi bi-facebook"></i> <i class="bi bi-youtube"></i></div>
+ <small>© 2026 Fan project, not affiliated with AUDI AG or MANSORY · <a href="#" data-bs-toggle="modal" data-bs-target="#legal">Privacy Policy</a> · <a href="#" data-bs-toggle="modal" data-bs-target="#legal">Terms</a></small></div></footer>
+
+<div class="modal fade" id="legal"><div class="modal-dialog modal-dialog-centered"><div class="modal-content bg-dark text-white p-4"><h5>Privacy &amp; Terms</h5><p class="small">Unofficial demo site. Data stays in your browser's localStorage. No affiliation with AUDI AG or MANSORY.</p></div></div></div>
+
+<div class="modal fade" id="carModal"><div class="modal-dialog modal-fullscreen"><div class="modal-content" id="carBody"></div></div></div>
+<div id="lightbox"><img alt=""></div>
+
+<div id="admin"><div id="login"><div class="login-box"><canvas id="adRings" width="90" height="34"></canvas><h4>Admin Login</h4>
+ <p class="small text-warning">DEMO authentication only — not secure. Real sites need a backend with hashed passwords and sessions.</p>
+ <input id="u" class="form-control dark mb-2" placeholder="Username"><div class="input-group mb-2"><input id="p" type="password" class="form-control dark" placeholder="Password" autocomplete="current-password"><button id="eye" class="btn btn-dark"><i class="bi bi-eye"></i></button></div>
+ <div id="err" class="text-danger small mb-2"></div><button id="doLogin" class="btn btn-audi w-100">LOGIN</button><button id="closeAd" class="btn btn-link text-secondary w-100">Back to site</button></div></div>
+ <div id="dash" class="d-none"><aside id="side"></aside><main id="adMain"></main></div></div>
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/raphael/2.3.0/raphael.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/morris.js/0.5.1/morris.min.js"></script>
+<script src="./script.js"></script><script src="./animation.js"></script>
+</body></html>
